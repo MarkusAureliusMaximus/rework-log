@@ -43,3 +43,6 @@ __pycache__/
 
 # Downloaded by CMake on first configure (see CMakeLists.txt)
 lib/sqlite3.c
+
+# Decoded from src/app.ico.b64 by CMake on first configure
+src/app.ico

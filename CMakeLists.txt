@@ -56,6 +56,19 @@ if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/lib/sqlite3.c")
          DESTINATION "${CMAKE_CURRENT_SOURCE_DIR}/lib")
 endif()
 
+# ─── Application icon (stored as base64 text, decoded on first configure) ────
+if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/app.ico")
+    message(STATUS "src/app.ico not found - decoding src/app.ico.b64")
+    execute_process(
+        COMMAND certutil -f -decode "${CMAKE_CURRENT_SOURCE_DIR}/src/app.ico.b64"
+                                    "${CMAKE_CURRENT_SOURCE_DIR}/src/app.ico"
+        RESULT_VARIABLE _ico_rc OUTPUT_QUIET ERROR_QUIET)
+    if(NOT _ico_rc EQUAL 0 OR NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/app.ico")
+        message(FATAL_ERROR "Could not decode src/app.ico.b64. Run: "
+            "certutil -decode src\\app.ico.b64 src\\app.ico (or use any 32x32 .ico named src/app.ico)")
+    endif()
+endif()
+
 # ─── SQLite3 amalgamation (statically compiled) ──────────────────────────────
 add_library(sqlite3 STATIC
     lib/sqlite3.c
