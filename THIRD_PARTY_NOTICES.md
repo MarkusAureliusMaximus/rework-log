@@ -2,7 +2,7 @@
 
 This project bundles two third-party components under `lib/`.
 
-## SQLite 3.51.3 (`lib/sqlite3.c`, `lib/sqlite3.h`)
+## SQLite 3.51.3 (`lib/sqlite3.h`; `lib/sqlite3.c` is fetched at build time)
 
 SQLite is in the **public domain**. The authors disclaim copyright to the source
 code. See https://www.sqlite.org/copyright.html

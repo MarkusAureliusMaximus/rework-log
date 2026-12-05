@@ -22,7 +22,7 @@ Rework Log is a native Windows desktop application written in **C (C11) with the
 
 ## Build
 
-Requirements: Windows 10/11 x64, [CMake](https://cmake.org/) 3.16+, and either MinGW-w64 (GCC) or MSVC.
+Requirements: Windows 10/11 x64, [CMake](https://cmake.org/) 3.16+, and either MinGW-w64 (GCC) or MSVC. The first CMake configure needs internet access: it downloads the official SQLite 3.51.3 amalgamation (`lib/sqlite3.c`, about 9 MB, checksum-verified), which is not stored in this repository.
 
 **MinGW-w64 (MSYS2):**
 
@@ -52,7 +52,7 @@ The CMake project also builds a `test_serial_codes` executable from `tests/test_
 | Path | Contents |
 |------|----------|
 | `src/`, `include/` | Application source (C, plus one C++ file for GDI+ charts) |
-| `lib/` | Bundled SQLite amalgamation and cJSON |
+| `lib/` | cJSON and the SQLite header. `sqlite3.c` is downloaded by CMake on first configure |
 | `tests/` | Unit tests |
 | `legacy/clion-early/` | An early prototype of the C port, kept for history |
 | `FLOW_DOCUMENT.md`, `STATEMENT_OF_WORK.md` | Design and architecture notes |

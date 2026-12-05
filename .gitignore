@@ -40,3 +40,6 @@ config.json
 __pycache__/
 .venv/
 *.pyc
+
+# Downloaded by CMake on first configure (see CMakeLists.txt)
+lib/sqlite3.c
