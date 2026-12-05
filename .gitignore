@@ -1,0 +1,42 @@
+# IDE / editor
+.idea/
+.vs/
+.vscode/
+*.user
+.claude/
+agent-vault/
+.pytest_cache/
+
+# CMake / build output
+cmake-build-*/
+build/
+out/
+Debug/
+Release/
+x64/
+CMakeCache.txt
+CMakeFiles/
+*.obj
+*.o
+*.exe
+*.pdb
+*.ilk
+compile_out.txt
+
+# Runtime data - never commit real records
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+attachments/
+backups/
+config.json
+
+# Data exports / imports (real production data stays local)
+*.csv
+!Template_EXAMPLE_DATA.csv
+
+# Python (if present)
+__pycache__/
+.venv/
+*.pyc
