@@ -33,6 +33,29 @@ elseif(CMAKE_C_COMPILER_ID STREQUAL "GNU" OR CMAKE_C_COMPILER_ID STREQUAL "Clang
     add_link_options(-static -static-libgcc -static-libstdc++)
 endif()
 
+# ─── SQLite3 amalgamation source (downloaded on first configure) ─────────────
+# lib/sqlite3.c (about 9 MB) is not stored in this repository. If it is missing,
+# fetch the official SQLite 3.51.3 amalgamation and verify its checksum.
+# (lib/sqlite3.h is committed and matches this version.)
+set(SQLITE_AMALGAMATION_URL "https://www.sqlite.org/2026/sqlite-amalgamation-3510300.zip")
+set(SQLITE_AMALGAMATION_SHA256 "acb1e6f5d832484bf6d32b681e858c38add8b2acdfd42ac5df24b8afb46552b4")
+if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/lib/sqlite3.c")
+    set(_sqlite_zip "${CMAKE_BINARY_DIR}/sqlite-amalgamation-3510300.zip")
+    message(STATUS "lib/sqlite3.c not found - downloading SQLite 3.51.3 amalgamation")
+    file(DOWNLOAD "${SQLITE_AMALGAMATION_URL}" "${_sqlite_zip}"
+         EXPECTED_HASH SHA256=${SQLITE_AMALGAMATION_SHA256}
+         SHOW_PROGRESS STATUS _sqlite_dl)
+    list(GET _sqlite_dl 0 _sqlite_dl_rc)
+    if(NOT _sqlite_dl_rc EQUAL 0)
+        message(FATAL_ERROR "Could not download SQLite amalgamation (${_sqlite_dl}). "
+            "Download ${SQLITE_AMALGAMATION_URL}, extract sqlite3.c into lib/ and re-run CMake.")
+    endif()
+    execute_process(COMMAND "${CMAKE_COMMAND}" -E tar xf "${_sqlite_zip}"
+                    WORKING_DIRECTORY "${CMAKE_BINARY_DIR}")
+    file(COPY "${CMAKE_BINARY_DIR}/sqlite-amalgamation-3510300/sqlite3.c"
+         DESTINATION "${CMAKE_CURRENT_SOURCE_DIR}/lib")
+endif()
+
 # ─── SQLite3 amalgamation (statically compiled) ──────────────────────────────
 add_library(sqlite3 STATIC
     lib/sqlite3.c
