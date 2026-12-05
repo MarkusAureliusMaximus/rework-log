@@ -1,0 +1,8 @@
+/* Resource file for SWQ Rework/Defect Log */
+#include <winuser.h>
+
+/* Application icon */
+IDI_APPICON ICON "app.ico"
+
+/* Embed the application manifest */
+1 RT_MANIFEST "app.manifest"

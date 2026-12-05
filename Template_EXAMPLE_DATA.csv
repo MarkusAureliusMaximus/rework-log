@@ -1,0 +1,36 @@
+# EXAMPLE DATA - fictional, not real production records
+# All products, serial numbers, initials, part numbers and comments below are invented for demonstration only.
+product,stage,category,severity,serial,run,status,initials,comment,date,component,part_number
+WIDGET-A,Assembly,Component Failure,Major,WA-0001-001,A,Open,JD,"Cracked solder joint on J3, replaced connector",2026-01-15,R101,ERJ-6ENF1001V
+WIDGET-A,Functional Test,Component Failure,Major,WA-0001-002,A,Open,AB,No output after power-on test,2026-01-16,U12,
+WIDGET-A,Visual Inspection,Manufacturing Defect,Minor,WA-0001-003,A,In Progress,JD,Solder bridge between pads,2026-01-17,,
+WIDGET-B,Assembly,Human Error,Minor,WB-0200-014,B2,Resolved,KT,Operator missed torque spec,,,
+WIDGET-B,Final Test,Component Failure,Critical,WB-0200-015,B2,Open,KT,Fails calibration check at low temperature,2026-02-03,C7,
+WIDGET-B,Labeling,Label Defect,Minor,WB-0200-016,B2,Resolved,AB,Serial label printed off-center,2026-02-04,,
+WIDGET-C,Burn In,Component Failure,Major,WC-0050-007,A3,Open,JD,Unit shuts down intermittently during burn-in,2026-02-10,,
+WIDGET-C,Pre-Test,Manufacturing Defect,Major,WC-0050-008,A3,Scrapped,KT,Board warped after reflow,2026-02-11,,
+WIDGET-C,Final Test,Human Error,Minor,WC-0050-009,A3,Open,AB,Wrong firmware revision loaded,2026-02-12,,
+#
+# ===================================================================
+# FORMAT REFERENCE (example values only)
+# Lines starting with '#' are ignored on import, including before the header row.
+# Delete the example rows above and add your own defect rows.
+# ===================================================================
+#
+# DATE (index 9; header: date | created_at | created | import_date)
+#   Formats: YYYY-MM-DD  |  YYYY-MM-DD HH:MM:SS  |  MM/DD/YYYY
+#   Empty cell -> uses Default date from the Import date dialog.
+#   Invalid non-empty date -> that row is skipped (error count).
+#   component (optional, after date): designator such as R101 or U12.
+#   part_number (optional, after component): catalog number such as ERJ-6ENF1001V.
+#
+# STAGE column maps to Stage Found (where the defect was seen).
+# SEVERITY (defaults to Minor if blank): Minor | Major | Critical
+# STATUS (defaults to Open if blank): Open | In Progress | Resolved | Scrapped
+# CATEGORIES: Component Failure | Human Error | Label Defect | Manufacturing Defect
+# INITIALS: use codes from Settings -> Manage Users; unknown codes still import
+#   (the row uses your login and the original is kept as [Orig initials: XX]).
+#
+# EXAMPLE PRODUCTS and STAGES (generic):
+#   WIDGET-A / WIDGET-B / WIDGET-C:
+#       stages: Assembly | Visual Inspection | Pre-Test | Burn In | Functional Test | Final Test | Labeling | Packing
