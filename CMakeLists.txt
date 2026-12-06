@@ -57,15 +57,32 @@ if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/lib/sqlite3.c")
 endif()
 
 # ─── Application icon (stored as base64 text, decoded on first configure) ────
+# On Windows, certutil -decode is used. On Linux/macOS (e.g. a MinGW cross
+# build), base64 -d is used instead.
 if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/app.ico")
     message(STATUS "src/app.ico not found - decoding src/app.ico.b64")
-    execute_process(
-        COMMAND certutil -f -decode "${CMAKE_CURRENT_SOURCE_DIR}/src/app.ico.b64"
-                                    "${CMAKE_CURRENT_SOURCE_DIR}/src/app.ico"
-        RESULT_VARIABLE _ico_rc OUTPUT_QUIET ERROR_QUIET)
+    set(_ico_rc 1)
+    if(WIN32)
+        execute_process(
+            COMMAND certutil -f -decode "${CMAKE_CURRENT_SOURCE_DIR}/src/app.ico.b64"
+                                        "${CMAKE_CURRENT_SOURCE_DIR}/src/app.ico"
+            RESULT_VARIABLE _ico_rc OUTPUT_QUIET ERROR_QUIET)
+    endif()
     if(NOT _ico_rc EQUAL 0 OR NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/app.ico")
-        message(FATAL_ERROR "Could not decode src/app.ico.b64. Run: "
-            "certutil -decode src\\app.ico.b64 src\\app.ico (or use any 32x32 .ico named src/app.ico)")
+        # Fallback for Unix hosts (and a second try if certutil is missing).
+        find_program(_BASE64_TOOL NAMES base64)
+        if(_BASE64_TOOL)
+            execute_process(
+                COMMAND ${_BASE64_TOOL} -d "${CMAKE_CURRENT_SOURCE_DIR}/src/app.ico.b64"
+                OUTPUT_FILE "${CMAKE_CURRENT_SOURCE_DIR}/src/app.ico"
+                RESULT_VARIABLE _ico_rc)
+        endif()
+    endif()
+    if(NOT _ico_rc EQUAL 0 OR NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/app.ico")
+        message(FATAL_ERROR "Could not decode src/app.ico.b64. On Windows run: "
+            "certutil -decode src\\app.ico.b64 src\\app.ico  "
+            "On Linux/macOS run: base64 -d src/app.ico.b64 > src/app.ico  "
+            "(or place any 32x32 .ico at src/app.ico)")
     endif()
 endif()
 
